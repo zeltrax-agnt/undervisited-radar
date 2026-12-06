@@ -157,8 +157,11 @@ def main(argv):
     if len(argv) >= 3:
         solve(argv[1], argv[2])
         return 0
-    in_dir = "/input"
-    out_dir = "/output"
+    # The sandbox mounts the case at /input and /output; the process
+    # driver (grade-local --driver process) instead hands the same
+    # directories through these variables, as the harness itself does.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(fn for fn in os.listdir(in_dir) if fn.endswith(".in"))
     for fn in names:
         solve(os.path.join(in_dir, fn), os.path.join(out_dir, fn[:-3] + ".out"))
